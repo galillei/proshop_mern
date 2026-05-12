@@ -1,0 +1,202 @@
+{
+  "search_v2": {
+    "segments": "beta_users, internal",
+    "strategy_ru": "Канарейка",
+    "code_status": "⚠️ Сомнительно — `getProducts` использует только `$regex` по `name`. Нужен MongoDB text index или внешний поисковик.",
+    "complexity": "8",
+    "priority": "Skip",
+    "m4_figma": "❌"
+  },
+  "semantic_search": {
+    "segments": "internal",
+    "strategy_ru": "Канарейка",
+    "code_status": "🚫 Заблокирован зависимостью + нет ML-инфраструктуры (vector store, embeddings).",
+    "complexity": "10",
+    "priority": "Skip",
+    "m4_figma": "❌"
+  },
+  "search_autosuggest": {
+    "segments": "all",
+    "strategy_ru": "Канарейка",
+    "code_status": "🟡 С нуля. `SearchBox.js` без dropdown, эндпоинт `/api/products/suggest` отсутствует.",
+    "complexity": "5",
+    "priority": "Core",
+    "m4_figma": "⭐⭐"
+  },
+  "cart_redesign": {
+    "segments": "beta_users",
+    "strategy_ru": "A/B",
+    "code_status": "🟢 База есть. `CartScreen.js` готов, переработка над живым кодом.",
+    "complexity": "4",
+    "priority": "Core",
+    "m4_figma": "⭐⭐⭐"
+  },
+  "save_for_later": {
+    "segments": "authenticated",
+    "strategy_ru": "Канарейка",
+    "code_status": "🟡 С нуля. `userModel` не расширен, нет экшена/UI.",
+    "complexity": "5",
+    "priority": "Nice-to-have",
+    "m4_figma": "⭐⭐"
+  },
+  "guest_cart_persistence": {
+    "segments": "guests",
+    "strategy_ru": "Полный релиз",
+    "code_status": "🟢 База есть. localStorage уже подключён в `store.js`.",
+    "complexity": "2",
+    "priority": "Core",
+    "m4_figma": "⭐"
+  },
+  "express_checkout": {
+    "segments": "returning_customers",
+    "strategy_ru": "Канарейка",
+    "code_status": "🟡 С нуля. Есть только последовательный 4-шаговый чекаут.",
+    "complexity": "6",
+    "priority": "Nice-to-have",
+    "m4_figma": "⭐⭐"
+  },
+  "multi_step_checkout_v2": {
+    "segments": "all",
+    "strategy_ru": "A/B",
+    "code_status": "🟢 База есть. `CheckoutSteps.js` 4-шаговый уже реализован.",
+    "complexity": "3",
+    "priority": "**Must (якорь курса)**",
+    "m4_figma": "⭐⭐⭐"
+  },
+  "gift_message": {
+    "segments": "all",
+    "strategy_ru": "Полный релиз",
+    "code_status": "🟡 С нуля. Поля `giftMessage` нет в `orderModel.js`, нет UI.",
+    "complexity": "3",
+    "priority": "Nice-to-have",
+    "m4_figma": "⭐"
+  },
+  "paypal_express_buttons": {
+    "segments": "all",
+    "strategy_ru": "Полный релиз",
+    "code_status": "🟢 База есть. `react-paypal-button-v2` подключён в `OrderScreen.js`, можно расширить на cart/product.",
+    "complexity": "2",
+    "priority": "Core",
+    "m4_figma": "❌"
+  },
+  "apple_pay": {
+    "segments": "safari_users, mobile_ios",
+    "strategy_ru": "Канарейка",
+    "code_status": "⚠️ Сомнительно — нет Payment Request API, нужен Apple Developer account + Stripe-бэкенд + верифицированный домен.",
+    "complexity": "9",
+    "priority": "Skip",
+    "m4_figma": "❌"
+  },
+  "stripe_alternative": {
+    "segments": "beta_users",
+    "strategy_ru": "Канарейка",
+    "code_status": "🟡 С нуля. Radio Stripe закомментирован в `PaymentScreen.js`, бэкенд-SDK отсутствует.",
+    "complexity": "7",
+    "priority": "Skip",
+    "m4_figma": "⭐"
+  },
+  "product_recommendations": {
+    "segments": "all",
+    "strategy_ru": "A/B",
+    "code_status": "🟡 С нуля. Секции/модели нет; `getTopProducts` для fallback уже есть.",
+    "complexity": "6",
+    "priority": "Core",
+    "m4_figma": "⭐⭐"
+  },
+  "recently_viewed": {
+    "segments": "all",
+    "strategy_ru": "Полный релиз",
+    "code_status": "🟡 С нуля. **Рассинхрон!** Флаг `Enabled`, но кода нет.",
+    "complexity": "3",
+    "priority": "Nice-to-have",
+    "m4_figma": "⭐"
+  },
+  "infinite_scroll": {
+    "segments": "mobile",
+    "strategy_ru": "Канарейка",
+    "code_status": "🟡 С нуля. Сейчас используется `Paginate.js`, IntersectionObserver отсутствует.",
+    "complexity": "4",
+    "priority": "Nice-to-have",
+    "m4_figma": "⭐"
+  },
+  "admin_dashboard_v2": {
+    "segments": "admin",
+    "strategy_ru": "Канарейка",
+    "code_status": "🟢 База есть. `OrderListScreen.js`, `ProductListScreen.js` — таблицы, готовы к замене.",
+    "complexity": "7",
+    "priority": "Core",
+    "m4_figma": "⭐⭐⭐"
+  },
+  "admin_bulk_actions": {
+    "segments": "admin",
+    "strategy_ru": "Полный релиз",
+    "code_status": "🟡 С нуля. Нет роута и чекбоксов.",
+    "complexity": "5",
+    "priority": "Nice-to-have",
+    "m4_figma": "⭐"
+  },
+  "admin_advanced_filters": {
+    "segments": "admin",
+    "strategy_ru": "Полный релиз",
+    "code_status": "🟡 С нуля. **Рассинхрон!** Флаг 100%, фильтров нет.",
+    "complexity": "5",
+    "priority": "Nice-to-have",
+    "m4_figma": "⭐"
+  },
+  "reviews_moderation": {
+    "segments": "admin",
+    "strategy_ru": "Полный релиз",
+    "code_status": "🟡 С нуля. `reviewSchema` без поля `status`, очереди нет.",
+    "complexity": "5",
+    "priority": "Nice-to-have",
+    "m4_figma": "⭐⭐"
+  },
+  "photo_reviews": {
+    "segments": "authenticated",
+    "strategy_ru": "Канарейка",
+    "code_status": "🚫 Заблокирован зависимостью + с нуля (`images` в `reviewSchema` нет).",
+    "complexity": "6",
+    "priority": "Nice-to-have",
+    "m4_figma": "⭐⭐"
+  },
+  "verified_purchase_badge": {
+    "segments": "all",
+    "strategy_ru": "Полный релиз",
+    "code_status": "🟡 С нуля. **Рассинхрон!** Флаг `Enabled`, логики нет.",
+    "complexity": "3",
+    "priority": "Nice-to-have",
+    "m4_figma": "⭐"
+  },
+  "image_lazy_loading": {
+    "segments": "all",
+    "strategy_ru": "Полный релиз",
+    "code_status": "🟡 С нуля. **Рассинхрон!** Флаг `Enabled`, в `Product.js` обычный `<img>` без `loading=\"lazy\"`.",
+    "complexity": "2",
+    "priority": "Nice-to-have",
+    "m4_figma": "❌"
+  },
+  "code_splitting_optimisation": {
+    "segments": "all",
+    "strategy_ru": "Канарейка",
+    "code_status": "🟡 С нуля. `App.js` импортирует все экраны напрямую.",
+    "complexity": "3",
+    "priority": "Nice-to-have",
+    "m4_figma": "❌"
+  },
+  "dark_mode": {
+    "segments": "all",
+    "strategy_ru": "A/B",
+    "code_status": "🟡 С нуля. `Header.js` использует `bg='dark'`, но toggle/темизации нет.",
+    "complexity": "4",
+    "priority": "Core",
+    "m4_figma": "⭐⭐⭐"
+  },
+  "guest_checkout": {
+    "segments": "guests",
+    "strategy_ru": "Канарейка",
+    "code_status": "🟡 С нуля. `orderModel` требует `user: ref`, гостевой flow не поддерживается.",
+    "complexity": "6",
+    "priority": "Nice-to-have",
+    "m4_figma": "⭐"
+  }
+}

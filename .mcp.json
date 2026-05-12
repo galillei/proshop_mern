@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "feature-flags": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "--directory",
+        "./feature-flags-mcp",
+        "run",
+        "server.py"
+      ]
+    },
+    "chrome-devtools": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "chrome-devtools-mcp@latest"
+      ]
+    }
+  }
+}

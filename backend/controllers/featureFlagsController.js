@@ -3,9 +3,15 @@ import fs from 'fs'
 import asyncHandler from 'express-async-handler'
 
 const featuresFilePath = path.resolve('backend', 'features.json')
+const descriptionsFilePath = path.resolve('backend', 'feature-descriptions.json')
 
 const readFeaturesFile = () => {
   const raw = fs.readFileSync(featuresFilePath, 'utf-8')
+  return JSON.parse(raw)
+}
+
+const readDescriptionsFile = () => {
+  const raw = fs.readFileSync(descriptionsFilePath, 'utf-8')
   return JSON.parse(raw)
 }
 
@@ -15,6 +21,14 @@ const readFeaturesFile = () => {
 const getFeatureFlags = asyncHandler(async (req, res) => {
   const features = readFeaturesFile()
   res.json(features)
+})
+
+// @desc    Get supplementary descriptions (from features-analysis-ru.md)
+// @route   GET /api/feature-flags/descriptions
+// @access  Public
+const getFeatureDescriptions = asyncHandler(async (req, res) => {
+  const descriptions = readDescriptionsFile()
+  res.json(descriptions)
 })
 
 // @desc    Get a single feature flag by name
@@ -32,4 +46,4 @@ const getFeatureFlagByName = asyncHandler(async (req, res) => {
   res.json(feature)
 })
 
-export { getFeatureFlags, getFeatureFlagByName }
+export { getFeatureFlags, getFeatureFlagByName, getFeatureDescriptions }
