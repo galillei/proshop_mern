@@ -157,6 +157,33 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
+## Feature Flags Endpoint
+
+A live runtime feature-flag store is read from [`backend/features.json`](backend/features.json) on every request — no caching, so external tooling (e.g. the `feature-flags` MCP server) can mutate the file and changes are immediately visible to clients without a server restart. The file is also validated at server boot; the count of loaded flags is logged in the backend console.
+
+| Endpoint | Method | Description |
+|---|---|---|
+| `/api/feature-flags` | GET | Returns the entire feature-flag map (all flags and their metadata) |
+| `/api/feature-flags/:name` | GET | Returns a single flag by key (e.g. `search_v2`). 404 if the key is missing |
+
+### Verify it works
+
+With the backend running (`npm run dev` or `npm run server`), open in a browser or `curl`:
+
+```bash
+# All flags
+curl http://localhost:5000/api/feature-flags
+
+# Single flag
+curl http://localhost:5000/api/feature-flags/search_v2
+```
+
+Or visit [http://localhost:5000/api/feature-flags](http://localhost:5000/api/feature-flags) in the browser.
+
+To confirm the no-cache behavior, edit `backend/features.json` while the server is running (toggle `status` on any flag) and re-hit the endpoint — the response reflects the edit on the next request.
+
+---
+
 ## Build for Production
 
 ```bash
