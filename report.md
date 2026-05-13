@@ -114,3 +114,11 @@ https://github.com/galillei/proshop_mern/commit/c48abc247434f8b1ea79e73d54b51304
 | last_modified      | 2026-05-13          |
 | depends_on         | (нет зависимостей)  |
 
+## Chunking Pipeline
+
+- **Output file:** `chunks.jsonl` (one JSON object per line)
+- **Source:** `docs/project-data/` (47 markdown files from [Serg1kk/aidev-course-materials](https://github.com/Serg1kk/aidev-course-materials/tree/main/M3/project-data))
+- **Chunk schema fields:** `text`, `chunk_id`, `source_file`, `file_path`, `title`, `parent_headings`, `keywords`, `summary`, `language`
+- **Chunking script:** `chunker/chunk.py` — pure stdlib Python, no external deps
+- **Total chunks:** 438
+- **Languages detected:** en (373), ru (65)
