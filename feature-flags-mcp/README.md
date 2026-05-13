@@ -139,7 +139,7 @@ With both the ProShop backend and Claude Code (connected to this MCP server) run
 1. Ask the assistant: *"List all feature flags currently in Testing."* → it calls `list_features`.
 2. Ask: *"Move semantic_search to Enabled."* → `set_feature_state` is rejected with `DEPENDENCY_NOT_ENABLED` because `search_v2` is still `Testing` / `Disabled`.
 3. Ask: *"Promote search_v2 to Enabled, then enable semantic_search."* → two `set_feature_state` calls, the second now succeeds.
-4. `curl http://localhost:5000/api/feature-flags/semantic_search` (or whatever port the backend prints on boot) → the response reflects the change without a backend restart.
+4. `curl http://localhost:5001/api/feature-flags/semantic_search` (or whatever port the backend prints on boot) → the response reflects the change without a backend restart.
 
 ---
 

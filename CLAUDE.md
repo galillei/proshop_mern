@@ -13,7 +13,7 @@ npm intall
 ```
 
 ```bash
-# Development (runs both frontend on :3000 and backend on :5000 concurrently)
+# Development (runs both frontend on :3000 and backend on :5001 concurrently)
 npm run dev
 
 # Backend only (nodemon)
@@ -41,7 +41,7 @@ Create a `.env` file in the root directory:
 
 ```
 NODE_ENV=development
-PORT=3000
+PORT=5001
 MONGO_URI=your_mongodb_uri
 JWT_SECRET=your_jwt_secret
 PAYPAL_CLIENT_ID=your_paypal_client_id
@@ -56,7 +56,7 @@ cd frontend && npm install && npm run build
 
 Full-stack MERN (MongoDB, Express, React, Node.js) eCommerce app.
 
-**Backend** (`/backend/`) — Express API on port 5000:
+**Backend** (`/backend/`) — Express API on port 5001:
 - `server.js` — entry point; mounts routes, serves `frontend/build` in production
 - `models/` — Mongoose schemas: `userModel`, `productModel` (with embedded reviews array), `orderModel`
 - `controllers/` — business logic for products, users, orders
@@ -77,7 +77,7 @@ Full-stack MERN (MongoDB, Express, React, Node.js) eCommerce app.
 
 **File Uploads**: Multer handles image uploads; files saved to `/uploads/` directory served as static assets.
 
-**Proxy**: Frontend `package.json` proxies API requests to `http://localhost:5000` in development.
+**Proxy**: Frontend `package.json` proxies API requests to `http://localhost:5001` in development.
 
 ## Key Patterns
 

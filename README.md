@@ -97,7 +97,7 @@ Create a `.env` file in the **root** directory (same level as `package.json`):
 
 ```env
 NODE_ENV=development
-PORT=5000
+PORT=5001
 MONGO_URI=mongodb+srv://<user>:<password>@cluster0.xxxxx.mongodb.net/proshop?retryWrites=true&w=majority
 JWT_SECRET=any_random_string_at_least_32_chars
 PAYPAL_CLIENT_ID=your_paypal_sandbox_client_id
@@ -106,7 +106,7 @@ PAYPAL_CLIENT_ID=your_paypal_sandbox_client_id
 | Variable | Required | Description |
 |---|---|---|
 | `NODE_ENV` | Yes | `development` locally, `production` in prod |
-| `PORT` | No | Backend port — defaults to `5000` if omitted |
+| `PORT` | No | Backend port — defaults to `5001` if omitted |
 | `MONGO_URI` | Yes | Full MongoDB connection URI (Atlas or local `mongodb://localhost:27017/proshop`) |
 | `JWT_SECRET` | Yes | Any random string; used to sign auth tokens |
 | `PAYPAL_CLIENT_ID` | Yes* | PayPal sandbox client ID from [developer.paypal.com](https://developer.paypal.com); the PayPal button won't render without it |
@@ -150,7 +150,7 @@ npm run dev
 ```
 
 This starts both servers concurrently:
-- **Backend** API on [http://localhost:5000](http://localhost:5000)
+- **Backend** API on [http://localhost:5001](http://localhost:5001)
 - **Frontend** React app on [http://localhost:3000](http://localhost:3000) (with proxy to backend)
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
@@ -172,13 +172,13 @@ With the backend running (`npm run dev` or `npm run server`), open in a browser 
 
 ```bash
 # All flags
-curl http://localhost:5000/api/feature-flags
+curl http://localhost:5001/api/feature-flags
 
 # Single flag
-curl http://localhost:5000/api/feature-flags/search_v2
+curl http://localhost:5001/api/feature-flags/search_v2
 ```
 
-Or visit [http://localhost:5000/api/feature-flags](http://localhost:5000/api/feature-flags) in the browser.
+Or visit [http://localhost:5001/api/feature-flags](http://localhost:5001/api/feature-flags) in the browser.
 
 To confirm the no-cache behavior, edit `backend/features.json` while the server is running (toggle `status` on any flag) and re-hit the endpoint — the response reflects the edit on the next request.
 
@@ -234,13 +234,13 @@ Error: connect ECONNREFUSED 127.0.0.1:27017
 
 ### API requests return HTML instead of JSON (404 on `/api/*`)
 
-The frontend proxies API calls to `http://127.0.0.1:5000` via the `proxy` field in `frontend/package.json`. This only works when you start the frontend with `react-scripts start` (i.e., `npm run dev` or `npm run client`). If you open `localhost:3000` while only the backend is running, or build for production without the correct setup, the proxy won't apply and API calls will 404.
+The frontend proxies API calls to `http://127.0.0.1:5001` via the `proxy` field in `frontend/package.json`. This only works when you start the frontend with `react-scripts start` (i.e., `npm run dev` or `npm run client`). If you open `localhost:3000` while only the backend is running, or build for production without the correct setup, the proxy won't apply and API calls will 404.
 
 ### CORS errors in the browser console
 
 There is no CORS middleware in this project by design — the dev proxy eliminates the need for it. If you see CORS errors:
 - Make sure you're using `npm run dev` (not just the backend alone).
-- Do not call `localhost:5000` directly from the browser — all API calls should go through `localhost:3000` so the proxy can forward them.
+- Do not call `localhost:5001` directly from the browser — all API calls should go through `localhost:3000` so the proxy can forward them.
 - If you need to call the backend from a different origin (e.g., a mobile app), add `cors` middleware to `backend/server.js`.
 
 ### PayPal button does not appear on the order page
@@ -256,14 +256,14 @@ This happens on Node.js 17+ due to a breaking OpenSSL change. The fix (`NODE_OPT
 ### Port already in use
 
 ```
-Error: listen EADDRINUSE: address already in use :::5000
+Error: listen EADDRINUSE: address already in use :::5001
 ```
 
 Kill the process on that port:
 
 ```bash
 # macOS / Linux
-lsof -ti :5000 | xargs kill -9
+lsof -ti :5001 | xargs kill -9
 
 # Or find and kill port 3000 for the frontend
 lsof -ti :3000 | xargs kill -9

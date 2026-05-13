@@ -25,7 +25,7 @@ flowchart TD
         end
     end
 
-    subgraph Backend ["Backend  —  :5000  (Express)"]
+    subgraph Backend ["Backend  —  :5001  (Express)"]
         direction TB
         Server["backend/server.js\n(entry point, static serve)"]
 
