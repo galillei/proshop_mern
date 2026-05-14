@@ -25,3 +25,4 @@ yarn-debug.log*
 yarn-error.log*
 .vscode/settings.json
 .idea__pycache__/
+docs-search-mcp/__pycache__/
