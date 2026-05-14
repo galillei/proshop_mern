@@ -13,6 +13,25 @@ TARGET_TOKENS = 450
 MIN_TOKENS = 300
 MAX_TOKENS = 600
 
+# When any key term appears in a chunk, its synonyms are also injected into keywords.
+# This bridges vocabulary gaps between user queries and document terms.
+KEYWORD_EXPANSIONS: dict[str, list[str]] = {
+    "paypal":    ["checkout", "payment", "billing"],
+    "payment":   ["checkout", "billing"],
+    "ispaid":    ["checkout", "payment", "billing"],
+    "payorder":  ["checkout", "payment"],
+    "onapprove": ["checkout", "payment", "paypal"],
+    "order":     ["checkout"],
+    "stripe":    ["checkout", "payment", "billing"],
+    "invoice":   ["billing", "payment"],
+    "incident":  ["outage", "bug", "issue"],
+    "outage":    ["incident", "downtime"],
+    "connection": ["database", "db"],
+    "mongoose":  ["database", "mongodb", "db"],
+    "jwt":       ["auth", "token", "security"],
+    "secret":    ["security", "credential", "auth"],
+}
+
 STOP_WORDS = {
     # English
     "the","a","an","is","are","was","were","be","been","being","have","has","had",
@@ -65,7 +84,17 @@ def extract_keywords(text: str, headings: list) -> list:
     for t in tokens:
         if t not in STOP_WORDS:
             freq[t] = freq.get(t, 0) + 1
-    return [w for w, _ in sorted(freq.items(), key=lambda x: -x[1])[:8]]
+
+    # Top-8 by frequency
+    top = [w for w, _ in sorted(freq.items(), key=lambda x: -x[1])[:8]]
+
+    # Guaranteed domain synonyms: injected regardless of frequency ranking
+    extra: set[str] = set()
+    for term, synonyms in KEYWORD_EXPANSIONS.items():
+        if term in freq:
+            extra.update(s for s in synonyms if s not in freq)
+
+    return top + sorted(extra)
 
 
 def _strip_heading(line: str) -> str:

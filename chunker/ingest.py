@@ -19,9 +19,11 @@ try:
 except ImportError:
     pass
 
-OLLAMA_HOST = os.getenv("OLLAMA_HOST", "http://localhost:11434")
-EMBED_MODEL = os.getenv("EMBED_MODEL", "bge-m3")
-EMBED_DIM = int(os.getenv("EMBED_DIM", "1024"))
+OLLAMA_HOST    = os.getenv("OLLAMA_HOST", "http://localhost:11434")
+EMBED_MODEL    = os.getenv("EMBED_MODEL", "bge-m3")
+EMBED_DIM      = int(os.getenv("EMBED_DIM", "1024"))
+RETRY_ATTEMPTS = int(os.getenv("EMBED_RETRY", "4"))
+RETRY_BACKOFF  = float(os.getenv("EMBED_BACKOFF", "2.0"))  # seconds, doubles each attempt
 
 PG_HOST = os.getenv("PGVECTOR_HOST", "localhost")
 PG_PORT = os.getenv("PGVECTOR_PORT", "5432")
@@ -72,14 +74,43 @@ ON CONFLICT (chunk_id) DO UPDATE SET
 """
 
 
+def _augment_for_embedding(chunk: dict) -> str:
+    """Prepend title + keywords to text so the embedding captures domain vocabulary."""
+    m = chunk["metadata"]
+    parts = []
+    if m.get("title"):
+        parts.append(m["title"])
+    kw = m.get("keywords", [])
+    if kw:
+        parts.append("Tags: " + ", ".join(kw))
+    parts.append(chunk["text"])
+    return "\n".join(parts)
+
+
 def embed_batch(texts: list[str]) -> list[list[float]]:
-    r = httpx.post(
-        f"{OLLAMA_HOST}/api/embed",
-        json={"model": EMBED_MODEL, "input": texts},
-        timeout=120,
-    )
-    r.raise_for_status()
-    return r.json()["embeddings"]
+    last_exc: Exception | None = None
+    delay = RETRY_BACKOFF
+    for attempt in range(1, RETRY_ATTEMPTS + 1):
+        try:
+            r = httpx.post(
+                f"{OLLAMA_HOST}/api/embed",
+                json={"model": EMBED_MODEL, "input": texts},
+                timeout=120,
+            )
+            r.raise_for_status()
+            return r.json()["embeddings"]
+        except (httpx.HTTPStatusError, httpx.ConnectError, httpx.TimeoutException) as exc:
+            last_exc = exc
+            if attempt == RETRY_ATTEMPTS:
+                break
+            print(
+                f"  [warn] embed attempt {attempt}/{RETRY_ATTEMPTS} failed: {exc}. "
+                f"Retrying in {delay:.1f}s…",
+                file=sys.stderr, flush=True,
+            )
+            time.sleep(delay)
+            delay *= 2
+    raise RuntimeError(f"Ollama embed failed after {RETRY_ATTEMPTS} attempts") from last_exc
 
 
 def connect():
@@ -120,12 +151,12 @@ def ingest(chunks_path: str, batch_size: int):
 
     for i in range(0, total, batch_size):
         batch = chunks[i:i + batch_size]
-        texts = [c["text"] for c in batch]
+        texts = [_augment_for_embedding(c) for c in batch]
 
         embeddings = embed_batch(texts)
 
         rows = []
-        for c, emb in zip(batch, embeddings):
+        for c, emb, raw_text in zip(batch, embeddings, texts):
             m = c["metadata"]
             rows.append((
                 m["chunk_id"],
