@@ -16,6 +16,26 @@
       "args": [
         "chrome-devtools-mcp@latest"
       ]
+    },
+    "docs-search": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "--directory",
+        "./docs-search-mcp",
+        "run",
+        "server.py"
+      ],
+      "env": {
+        "PGVECTOR_HOST": "localhost",
+        "PGVECTOR_PORT": "5432",
+        "PGVECTOR_DB": "proshop_vectors",
+        "PGVECTOR_USER": "proshop",
+        "PGVECTOR_PASSWORD": "proshop_secret",
+        "OLLAMA_HOST": "http://localhost:11434",
+        "EMBED_MODEL": "bge-m3",
+        "TRANSLATE_MODEL": "deepseek-r1:8b"
+      }
     }
   }
 }
