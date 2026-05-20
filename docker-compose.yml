@@ -1,0 +1,44 @@
+services:
+  pgvector:
+    image: pgvector/pgvector:pg16
+    container_name: proshop-pgvector
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "${PGVECTOR_PORT:-5432}:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-proshop}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-proshop_secret}
+      POSTGRES_DB: ${POSTGRES_DB:-proshop_vectors}
+    volumes:
+      - pgvector_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-proshop} -d ${POSTGRES_DB:-proshop_vectors}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mongo:
+    image: mongo:7
+    container_name: proshop-mongo
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "${MONGO_PORT:-27017}:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_INITDB_ROOT_USERNAME:-proshop}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_INITDB_ROOT_PASSWORD:-proshop_secret}
+      MONGO_INITDB_DATABASE: ${MONGO_INITDB_DATABASE:-proshop}
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgvector_data:
+  mongo_data:
