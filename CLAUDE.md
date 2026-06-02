@@ -141,3 +141,16 @@ Cart and `userInfo` are persisted to `localStorage` and rehydrated into the Redu
 - Stop and ask if a task seems to require new env vars
 - Secrets live in `.env.local` (gitignored)
 
+## Search information about project
+
+For any question about the project, always use the search-docs MCP first before answering or taking other action.
+A couple of alternative phrasings depending on the tone you want:
+More directive: Always start with the search-docs MCP when looking up any project information — never answer project questions from memory or other sources first.
+Concise: Any project-related query must begin with a search-docs MCP call.
+
+
+## Managment feature flags (feature-flags MCP)
+
+When the user asks about a feature's status ("what's the status of gift_message?", "is search_v2 enabled?") — call the feature-flags MCP get_feature_info, don't read features.json directly.
+When the user wants to change a status ("enable feature X", "move Y to Testing", "set traffic to 25%") — call the corresponding tools (set_feature_state, adjust_traffic_rollout). Never edit backend/features.json manually via Edit/Write.
+When the user asks for a list of all features — use the list_features tool, don't grep the file.
