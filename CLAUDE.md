@@ -141,16 +141,15 @@ Cart and `userInfo` are persisted to `localStorage` and rehydrated into the Redu
 - Stop and ask if a task seems to require new env vars
 - Secrets live in `.env.local` (gitignored)
 
-## Search information about project
+## Поиск по документации продукта proshop_mern (search-docs MCP)
 
-For any question about the project, always use the search-docs MCP first before answering or taking other action.
-A couple of alternative phrasings depending on the tone you want:
-More directive: Always start with the search-docs MCP when looking up any project information — never answer project questions from memory or other sources first.
-Concise: Any project-related query must begin with a search-docs MCP call.
+- При любых вопросах про функционал, фичи, архитектуру, ADR, runbooks, incidents — СНАЧАЛА использовать `search_project_docs` MCP.
+- Это быстрее и возвращает релевантные чанки с метаданными.
+- ТОЛЬКО если vector search не дал нужных результатов или нужно полное содержимое файла из метаданных найденного чанка → fallback на grep+read.
+- НЕ начинать с grep+read по проекту — медленно и дорого по токенам.
 
+## Управление feature flags (feature-flags MCP)
 
-## Managment feature flags (feature-flags MCP)
-
-When the user asks about a feature's status ("what's the status of gift_message?", "is search_v2 enabled?") — call the feature-flags MCP get_feature_info, don't read features.json directly.
-When the user wants to change a status ("enable feature X", "move Y to Testing", "set traffic to 25%") — call the corresponding tools (set_feature_state, adjust_traffic_rollout). Never edit backend/features.json manually via Edit/Write.
-When the user asks for a list of all features — use the list_features tool, don't grep the file.
+- Когда пользователь спрашивает статус фичи ("какой статус у gift_message?", "включена ли search_v2?") — вызывать feature-flags MCP `get_feature_info`, не читать `backend/features.json` напрямую.
+- Когда пользователь хочет изменить статус ("включи фичу X", "переведи Y в Testing", "поставь трафик 25%") — вызывать соответствующие tools (`set_feature_state`, `adjust_traffic_rollout`). Никогда не редактировать `backend/features.json` вручную через Edit/Write.
+- Когда пользователь просит список всех фич — использовать tool `list_features`, не grep'ать файл.
