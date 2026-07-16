@@ -1,0 +1,389 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap');
+
+.ff-dash {
+  --ff-bg-page: #fafaf9;
+  --ff-bg-surface: #ffffff;
+  --ff-bg-subtle: #f4f4f2;
+  --ff-bg-hover: #f0f0ee;
+  --ff-border: rgba(23, 23, 23, 0.12);
+  --ff-border-strong: rgba(23, 23, 23, 0.2);
+  --ff-text-primary: #1a1a1d;
+  --ff-text-secondary: #6b6b6b;
+  --ff-text-tertiary: #9a9a97;
+  --ff-accent: #1a1a1d;
+  --ff-accent-fg: #ffffff;
+  --ff-track: #e9e9e6;
+  --ff-enabled-fg: #1e7a46;
+  --ff-enabled-bg: #eaf6ee;
+  --ff-enabled-border: #c6e7d2;
+  --ff-enabled-dot: #2fa968;
+  --ff-testing-fg: #1b5fc4;
+  --ff-testing-bg: #e9f1fe;
+  --ff-testing-border: #c6dcfb;
+  --ff-testing-dot: #3b82f6;
+  --ff-disabled-fg: #6b6b6b;
+  --ff-disabled-bg: #f1f1ef;
+  --ff-disabled-border: rgba(23, 23, 23, 0.1);
+  --ff-disabled-dot: #a8a8a5;
+  --ff-error-fg: #b4321f;
+  --ff-error-bg: #fbedea;
+  --ff-error-border: #f0cfc8;
+
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  color: var(--ff-text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+.ff-mono {
+  font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Header */
+.ff-header {
+  margin-bottom: 24px;
+}
+.ff-title {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+  margin: 0;
+  color: var(--ff-text-primary);
+}
+.ff-subtitle {
+  font-size: 14px;
+  color: var(--ff-text-secondary);
+  margin: 6px 0 0;
+}
+
+/* Toolbar */
+.ff-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.ff-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 320px;
+  max-width: 100%;
+  padding: 8px 16px;
+  background: var(--ff-bg-surface);
+  border: 1px solid var(--ff-border-strong);
+  border-radius: 10px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.ff-search:focus-within {
+  border-color: var(--ff-accent);
+  box-shadow: 0 0 0 1px var(--ff-accent);
+}
+.ff-search svg {
+  flex: none;
+  color: var(--ff-text-tertiary);
+}
+.ff-search input {
+  border: 0;
+  outline: 0;
+  width: 100%;
+  font-size: 14px;
+  font-family: inherit;
+  background: transparent;
+  color: var(--ff-text-primary);
+}
+.ff-search input::placeholder {
+  color: var(--ff-text-tertiary);
+}
+
+.ff-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--ff-bg-subtle);
+  border-radius: 10px;
+}
+.ff-tab {
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ff-text-secondary);
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+.ff-tab:hover {
+  color: var(--ff-text-primary);
+}
+.ff-tab[aria-selected='true'] {
+  background: var(--ff-bg-surface);
+  color: var(--ff-text-primary);
+  font-weight: 600;
+  border: 1px solid var(--ff-border);
+  padding: 7px 15px;
+}
+.ff-tab:focus-visible {
+  outline: 2px solid var(--ff-accent);
+  outline-offset: 2px;
+}
+
+/* Card + table */
+.ff-card {
+  background: var(--ff-bg-surface);
+  border: 1px solid var(--ff-border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.ff-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 2fr) 120px minmax(200px, 1.4fr) 150px 72px;
+  gap: 24px;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--ff-border);
+}
+.ff-card .ff-row:last-child {
+  border-bottom: 0;
+}
+.ff-thead {
+  background: var(--ff-bg-subtle);
+  padding: 12px 24px;
+}
+.ff-th {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  color: var(--ff-text-tertiary);
+}
+.ff-th.ff-state {
+  text-align: right;
+}
+.ff-body-row {
+  transition: background 0.1s;
+}
+.ff-body-row:hover {
+  background: var(--ff-bg-hover);
+}
+
+/* Feature cell */
+.ff-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ff-text-primary);
+}
+.ff-key {
+  font-size: 12px;
+  color: var(--ff-text-tertiary);
+  margin-top: 3px;
+}
+.ff-deps {
+  font-size: 12px;
+  color: var(--ff-text-tertiary);
+  margin-top: 4px;
+}
+
+/* Status badge */
+.ff-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.ff-badge .ff-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+}
+.ff-badge.enabled {
+  background: var(--ff-enabled-bg);
+  border-color: var(--ff-enabled-border);
+  color: var(--ff-enabled-fg);
+}
+.ff-badge.enabled .ff-dot {
+  background: var(--ff-enabled-dot);
+}
+.ff-badge.testing {
+  background: var(--ff-testing-bg);
+  border-color: var(--ff-testing-border);
+  color: var(--ff-testing-fg);
+}
+.ff-badge.testing .ff-dot {
+  background: var(--ff-testing-dot);
+}
+.ff-badge.disabled {
+  background: var(--ff-disabled-bg);
+  border-color: var(--ff-disabled-border);
+  color: var(--ff-disabled-fg);
+}
+.ff-badge.disabled .ff-dot {
+  background: var(--ff-disabled-dot);
+}
+
+/* Traffic slider */
+.ff-traffic {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ff-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  flex: 1;
+  border-radius: 999px;
+  background: var(--ff-track);
+  accent-color: var(--ff-accent);
+  cursor: pointer;
+}
+.ff-range.off {
+  accent-color: var(--ff-text-tertiary);
+}
+.ff-range:focus-visible {
+  outline: 2px solid var(--ff-accent);
+  outline-offset: 3px;
+}
+.ff-pct {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ff-text-secondary);
+  min-width: 40px;
+}
+
+/* Toggle */
+.ff-state {
+  display: flex;
+  justify-content: flex-end;
+}
+.ff-toggle {
+  width: 40px;
+  height: 24px;
+  border-radius: 999px;
+  border: 0;
+  padding: 3px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: background 0.15s;
+  background: var(--ff-track);
+}
+.ff-toggle.on {
+  background: var(--ff-accent);
+  justify-content: flex-end;
+}
+.ff-toggle .ff-knob {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--ff-bg-surface);
+  border: 1px solid var(--ff-border);
+}
+.ff-toggle:focus-visible {
+  outline: 2px solid var(--ff-accent);
+  outline-offset: 2px;
+}
+
+/* Skeleton */
+.ff-skel {
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(
+    90deg,
+    var(--ff-bg-subtle) 25%,
+    var(--ff-bg-hover) 37%,
+    var(--ff-bg-subtle) 63%
+  );
+  background-size: 400% 100%;
+  animation: ff-shimmer 1.4s ease infinite;
+}
+.ff-skel.pill {
+  height: 22px;
+  border-radius: 999px;
+  width: 84px;
+}
+.ff-skel.knob {
+  height: 24px;
+  width: 40px;
+  border-radius: 999px;
+  margin-left: auto;
+}
+@keyframes ff-shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ff-skel {
+    animation: none;
+  }
+}
+
+/* Empty / error states */
+.ff-state-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 64px 40px 80px;
+}
+.ff-state-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  background: var(--ff-bg-subtle);
+  color: var(--ff-text-tertiary);
+}
+.ff-state-icon.error {
+  background: var(--ff-error-bg);
+  border: 1px solid var(--ff-error-border);
+  color: var(--ff-error-fg);
+}
+.ff-state-title {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  margin: 0;
+}
+.ff-state-text {
+  font-size: 14px;
+  color: var(--ff-text-secondary);
+  margin: 0;
+  max-width: 420px;
+}
+.ff-btn {
+  margin-top: 16px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  border: 1px solid var(--ff-border-strong);
+  background: var(--ff-bg-surface);
+  color: var(--ff-text-primary);
+}
+.ff-btn.primary {
+  background: var(--ff-accent);
+  color: var(--ff-accent-fg);
+  border-color: var(--ff-accent);
+}
+.ff-btn:focus-visible {
+  outline: 2px solid var(--ff-accent);
+  outline-offset: 2px;
+}
