@@ -1,0 +1,56 @@
+/* theme.css — DESIGN.md "Feature Flags Console" design system, app-wide.
+   Tokens copied verbatim from DESIGN.md §10. Imported after bootstrap + index.css. */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap');
+
+:root {
+  /* ink & surfaces */
+  --bg-page: #FAFAF9;      --bg-surface: #FFFFFF;     --bg-subtle: #F4F4F2;
+  --bg-hover: #F0F0EE;     --track: #E9E9E6;
+  --text-primary: #1A1A1D; --text-secondary: #6B6B6B; --text-tertiary: #9A9A97;
+  --border: #1717171F;     --border-strong: #17171733;
+  /* accent (ink) */
+  --accent: #1A1A1D;       --accent-hover: #33333A;   --accent-active: #000000;
+  --accent-fg: #FFFFFF;    --accent-weak: #1717170F;
+  /* status */
+  --enabled-fg: #1E7A46;  --enabled-bg: #EAF6EE;  --enabled-border: #C6E7D2;  --enabled-dot: #2FA968;
+  --testing-fg: #1B5FC4;  --testing-bg: #E9F1FE;  --testing-border: #C6DCFB;  --testing-dot: #3B82F6;
+  --disabled-fg: #6B6B6B; --disabled-bg: #F1F1EF; --disabled-border: #1717171A; --disabled-dot: #A8A8A5;
+  --error-fg: #B4321F;    --error-bg: #FBEDEA;    --error-border: #F0CFC8;
+  /* numeric */
+  --radius-sm: 6px; --radius-md: 10px; --radius-lg: 14px; --gap-md: 16px;
+  /* fonts */
+  --font-ui: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.dark {
+  --bg-page: #0B0B0C;      --bg-surface: #151517;     --bg-subtle: #1C1C1F;
+  --bg-hover: #212124;     --track: #2A2A2D;
+  --text-primary: #F4F4F2; --text-secondary: #A4A4A6; --text-tertiary: #6E6E70;
+  --border: #FFFFFF14;     --border-strong: #FFFFFF29;
+  --accent: #F4F4F2;       --accent-hover: #E4E4E1;   --accent-active: #FFFFFF;
+  --accent-fg: #131315;    --accent-weak: #FFFFFF12;
+  --enabled-fg: #7DE0A6;  --enabled-bg: #10231A;  --enabled-border: #1F4531;  --enabled-dot: #34D399;
+  --testing-fg: #8FBBFF;  --testing-bg: #0F1B30;  --testing-border: #21396A;  --testing-dot: #60A5FA;
+  --disabled-fg: #9A9A9C; --disabled-bg: #1C1C1F; --disabled-border: #FFFFFF14; --disabled-dot: #67676A;
+  --error-fg: #F1948A;    --error-bg: #2A1512;    --error-border: #4A241E;
+}
+
+/* base page canvas */
+body {
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.mono { font-family: var(--font-mono); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
