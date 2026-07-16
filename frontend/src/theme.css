@@ -54,3 +54,31 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---- Header / navbar + dropdowns ---- */
+.app-navbar {
+  background: var(--bg-surface) !important;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 0;
+}
+.app-navbar .navbar-brand {
+  color: var(--text-primary) !important;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+.app-navbar .nav-link {
+  color: var(--text-primary) !important;
+  transition: color 150ms ease;
+}
+.app-navbar .nav-link:hover { color: var(--text-secondary) !important; }
+.app-navbar .navbar-toggler { border-color: var(--border-strong); }
+
+.dropdown-menu {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+.dropdown-item { color: var(--text-primary); }
+.dropdown-item:hover,
+.dropdown-item:focus { background: var(--bg-hover); color: var(--text-primary); }
