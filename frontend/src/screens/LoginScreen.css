@@ -1,0 +1,39 @@
+/* LoginScreen.css — page-specific polish for the Sign In form.
+   Global primitives (inputs, buttons, links, alerts) come from theme.css;
+   this file only sets this screen's heading + spacing rhythm on the
+   4/8/16/24/32 grid. Tokens only — no raw colour. */
+
+.login-screen {
+  padding-top: 32px;
+}
+
+/* Heading block */
+.login-screen__head {
+  margin-bottom: 24px;
+}
+.login-screen__title {
+  margin: 0;
+}
+.login-screen__subtitle {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+/* Form rhythm */
+.login-screen__form .form-group {
+  margin-bottom: 16px;
+}
+.login-screen__submit {
+  width: 100%;
+  margin-top: 8px;
+}
+
+/* Alternate action footer */
+.login-screen__alt {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  color: var(--text-secondary);
+}
