@@ -1,0 +1,74 @@
+/* PaymentScreen — page-specific rhythm on the 4/8/16/24/32 grid.
+   Global primitives (radios, buttons, labels, h1) are themed in theme.css.
+   Tokens come from theme.css :root; no raw colours here. */
+
+.payment-screen {
+  padding-block: 32px;
+}
+
+.payment-screen__eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin: 0 0 8px;
+}
+
+.payment-screen h1 {
+  margin: 0 0 8px;
+}
+
+.payment-screen__lead {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  margin: 0 0 24px;
+}
+
+/* The method group sits together as one deliberate choice block. */
+.payment-screen__methods {
+  margin-bottom: 16px;
+}
+
+/* Group label reads as an overline above the choice list. */
+.payment-screen__legend {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin: 0 0 8px;
+  padding: 0;
+}
+
+/* Inset well seating the inked radio(s) as a clean choice list. */
+.payment-screen__options {
+  padding: 16px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.payment-screen__options .form-check {
+  margin: 0;
+  padding-left: 28px;
+}
+
+/* 4px micro-gap between the inked dot and its label. */
+.payment-screen__options .form-check-input {
+  margin-left: -28px;
+}
+
+.payment-screen__options .form-check-label {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Continue reads as the step's primary action, set off from the choice list. */
+.payment-screen__submit {
+  margin-top: 8px;
+  width: 100%;
+}
