@@ -30,20 +30,39 @@ const HomeScreen = ({ match }) => {
       {!keyword ? (
         <ProductCarousel />
       ) : (
-        <Link to='/' className='btn btn-light'>
+        <Link to='/' className='btn btn-light mb-4'>
           Go Back
         </Link>
       )}
-      <h1>Latest Products</h1>
+      <h1 className='mb-4'>
+        {keyword ? (
+          <>
+            Results for <span className='mono'>“{keyword}”</span>
+          </>
+        ) : (
+          'Latest Products'
+        )}
+      </h1>
       {loading ? (
         <Loader />
       ) : error ? (
         <Message variant='danger'>{error}</Message>
+      ) : products.length === 0 ? (
+        <Message variant='secondary'>
+          {keyword ? (
+            <>
+              Nothing matches <span className='mono'>“{keyword}”</span>. Clear
+              the search to browse the full catalog.
+            </>
+          ) : (
+            'The catalog is empty. Add a product to get started.'
+          )}
+        </Message>
       ) : (
         <>
           <Row>
             {products.map((product) => (
-              <Col key={product._id} sm={12} md={6} lg={4} xl={3}>
+              <Col key={product._id} sm={12} md={6} lg={4} xl={3} className='mb-4'>
                 <Product product={product} />
               </Col>
             ))}
