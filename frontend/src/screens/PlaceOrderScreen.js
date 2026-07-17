@@ -7,6 +7,7 @@ import CheckoutSteps from '../components/CheckoutSteps'
 import { createOrder } from '../actions/orderActions'
 import { ORDER_CREATE_RESET } from '../constants/orderConstants'
 import { USER_DETAILS_RESET } from '../constants/userConstants'
+import './PlaceOrderScreen.css'
 
 const PlaceOrderScreen = ({ history }) => {
   const dispatch = useDispatch()
@@ -67,30 +68,34 @@ const PlaceOrderScreen = ({ history }) => {
         <Col md={8}>
           <ListGroup variant='flush'>
             <ListGroup.Item>
-              <h2>Shipping</h2>
-              <p>
-                <strong>Address:</strong>
+              <h2 className='place-order__section-title'>Shipping</h2>
+              <p className='place-order__meta'>
+                <strong className='place-order__meta-label'>Address:</strong>
                 {cart.shippingAddress.address}, {cart.shippingAddress.city}{' '}
-                {cart.shippingAddress.postalCode},{' '}
+                <span className='mono'>{cart.shippingAddress.postalCode}</span>,{' '}
                 {cart.shippingAddress.country}
               </p>
             </ListGroup.Item>
 
             <ListGroup.Item>
-              <h2>Payment Method</h2>
-              <strong>Method: </strong>
-              {cart.paymentMethod}
+              <h2 className='place-order__section-title'>Payment Method</h2>
+              <p className='place-order__meta'>
+                <strong className='place-order__meta-label'>Method:</strong>
+                {cart.paymentMethod}
+              </p>
             </ListGroup.Item>
 
             <ListGroup.Item>
-              <h2>Order Items</h2>
+              <h2 className='place-order__section-title'>Order Items</h2>
               {cart.cartItems.length === 0 ? (
-                <Message>Your cart is empty</Message>
+                <Message variant='info'>
+                  No items to review — add products before placing an order.
+                </Message>
               ) : (
                 <ListGroup variant='flush'>
                   {cart.cartItems.map((item, index) => (
-                    <ListGroup.Item key={index}>
-                      <Row>
+                    <ListGroup.Item key={index} className='place-order__item'>
+                      <Row className='align-items-center'>
                         <Col md={1}>
                           <Image
                             src={item.image}
@@ -100,12 +105,16 @@ const PlaceOrderScreen = ({ history }) => {
                           />
                         </Col>
                         <Col>
-                          <Link to={`/product/${item.product}`}>
+                          <Link
+                            to={`/product/${item.product}`}
+                            className='place-order__item-name'
+                          >
                             {item.name}
                           </Link>
                         </Col>
-                        <Col md={4}>
-                          {item.qty} x ${item.price} = ${item.qty * item.price}
+                        <Col md={5} className='place-order__item-price mono'>
+                          {item.qty} × ${item.price} = $
+                          {addDecimals(item.qty * item.price)}
                         </Col>
                       </Row>
                     </ListGroup.Item>
@@ -119,35 +128,45 @@ const PlaceOrderScreen = ({ history }) => {
           <Card>
             <ListGroup variant='flush'>
               <ListGroup.Item>
-                <h2>Order Summary</h2>
+                <h2 className='place-order-summary__title'>Order Summary</h2>
               </ListGroup.Item>
               <ListGroup.Item>
                 <Row>
-                  <Col>Items</Col>
-                  <Col>${cart.itemsPrice}</Col>
+                  <Col className='place-order-summary__label'>Items</Col>
+                  <Col className='place-order-summary__value mono'>
+                    ${cart.itemsPrice}
+                  </Col>
                 </Row>
               </ListGroup.Item>
               <ListGroup.Item>
                 <Row>
-                  <Col>Shipping</Col>
-                  <Col>${cart.shippingPrice}</Col>
+                  <Col className='place-order-summary__label'>Shipping</Col>
+                  <Col className='place-order-summary__value mono'>
+                    ${cart.shippingPrice}
+                  </Col>
                 </Row>
               </ListGroup.Item>
               <ListGroup.Item>
                 <Row>
-                  <Col>Tax</Col>
-                  <Col>${cart.taxPrice}</Col>
+                  <Col className='place-order-summary__label'>Tax</Col>
+                  <Col className='place-order-summary__value mono'>
+                    ${cart.taxPrice}
+                  </Col>
                 </Row>
               </ListGroup.Item>
               <ListGroup.Item>
-                <Row>
-                  <Col>Total</Col>
-                  <Col>${cart.totalPrice}</Col>
+                <Row className='place-order-summary__total'>
+                  <Col className='place-order-summary__label'>Total</Col>
+                  <Col className='place-order-summary__value mono'>
+                    ${cart.totalPrice}
+                  </Col>
                 </Row>
               </ListGroup.Item>
-              <ListGroup.Item>
-                {error && <Message variant='danger'>{error}</Message>}
-              </ListGroup.Item>
+              {error && (
+                <ListGroup.Item>
+                  <Message variant='danger'>{error}</Message>
+                </ListGroup.Item>
+              )}
               <ListGroup.Item>
                 <Button
                   type='button'

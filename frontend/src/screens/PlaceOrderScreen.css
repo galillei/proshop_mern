@@ -1,0 +1,61 @@
+/* PlaceOrderScreen.css — page-specific polish for checkout review (step 4).
+   Tokens only (var(--token)); global primitives are themed in theme.css. */
+
+/* --- summary section headings on the left column --- */
+.place-order__section-title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  margin: 0 0 8px;
+}
+
+/* meta lines (address / method) read as secondary body copy */
+.place-order__meta {
+  margin: 0;
+  color: var(--text-secondary);
+}
+.place-order__meta-label {
+  color: var(--text-primary);
+  margin-right: 4px;
+}
+
+/* --- order items --- */
+.place-order__item {
+  padding: 16px 0;
+}
+.place-order__item-name {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+/* the qty x price = subtotal expression, right-aligned so figures line up */
+.place-order__item-price {
+  text-align: right;
+  color: var(--text-primary);
+}
+
+/* --- order summary card --- */
+.place-order-summary__title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  margin: 0;
+}
+.place-order-summary__label {
+  color: var(--text-secondary);
+}
+/* money column: right-aligned data so decimals stack cleanly */
+.place-order-summary__value {
+  text-align: right;
+  color: var(--text-primary);
+}
+/* the total is the one figure that carries weight */
+.place-order-summary__total .place-order-summary__label,
+.place-order-summary__total .place-order-summary__value {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.place-order-summary__total .place-order-summary__value {
+  font-size: 18px;
+  letter-spacing: -0.2px;
+}
