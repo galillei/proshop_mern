@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react'
-import { Table, Form, Button, Row, Col } from 'react-bootstrap'
+import { Table, Form, Button, Row, Col, Badge } from 'react-bootstrap'
 import { LinkContainer } from 'react-router-bootstrap'
 import { useDispatch, useSelector } from 'react-redux'
 import Message from '../components/Message'
@@ -7,6 +7,7 @@ import Loader from '../components/Loader'
 import { getUserDetails, updateUserProfile } from '../actions/userActions'
 import { listMyOrders } from '../actions/orderActions'
 import { USER_UPDATE_PROFILE_RESET } from '../constants/userConstants'
+import './ProfileScreen.css'
 
 const ProfileScreen = ({ location, history }) => {
   const [name, setName] = useState('')
@@ -133,21 +134,25 @@ const ProfileScreen = ({ location, history }) => {
             <tbody>
               {orders.map((order) => (
                 <tr key={order._id}>
-                  <td>{order._id}</td>
-                  <td>{order.createdAt.substring(0, 10)}</td>
-                  <td>{order.totalPrice}</td>
+                  <td className='mono'>{order._id}</td>
+                  <td className='mono'>{order.createdAt.substring(0, 10)}</td>
+                  <td className='mono'>${order.totalPrice}</td>
                   <td>
                     {order.isPaid ? (
-                      order.paidAt.substring(0, 10)
+                      <Badge variant='success' className='mono'>
+                        {order.paidAt.substring(0, 10)}
+                      </Badge>
                     ) : (
-                      <i className='fas fa-times' style={{ color: 'red' }}></i>
+                      <Badge variant='danger'>Not paid</Badge>
                     )}
                   </td>
                   <td>
                     {order.isDelivered ? (
-                      order.deliveredAt.substring(0, 10)
+                      <Badge variant='success' className='mono'>
+                        {order.deliveredAt.substring(0, 10)}
+                      </Badge>
                     ) : (
-                      <i className='fas fa-times' style={{ color: 'red' }}></i>
+                      <Badge variant='danger'>Not delivered</Badge>
                     )}
                   </td>
                   <td>

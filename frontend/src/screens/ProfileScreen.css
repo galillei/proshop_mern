@@ -1,0 +1,32 @@
+/* ProfileScreen.css — page-specific polish on the Feature Flags Console ink
+   system. Tokens only (var(--token)); global primitives live in theme.css. */
+
+/* Section headings sit on the 24px rhythm above their panel */
+.profile-screen__col h2 {
+  margin-bottom: 24px;
+}
+
+/* Form fields on the 16px vertical rhythm; submit lifts on 8px */
+.profile-screen__form .form-group {
+  margin-bottom: 16px;
+}
+.profile-screen__form .btn {
+  margin-top: 8px;
+}
+
+/* Status/message banners keep 16px clearance from the form below */
+.profile-screen__col .alert {
+  margin-bottom: 16px;
+}
+
+/* Orders table: status badges seat centered; keep totals/dates tight */
+.profile-screen__orders td .badge {
+  vertical-align: middle;
+}
+
+/* On stacked (mobile) layout, give the orders panel 32px breathing room */
+@media (max-width: 767.98px) {
+  .profile-screen__orders {
+    margin-top: 32px;
+  }
+}
