@@ -1,0 +1,44 @@
+/* Page-specific polish for the admin product-edit form.
+   Tokens only — global primitives live in theme.css. */
+
+.product-edit-head {
+  margin-bottom: 32px;
+}
+
+.product-edit-key {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+/* Consistent vertical rhythm between fields (4/8/16/24/32 grid). */
+.product-edit-form .form-group {
+  margin-bottom: 24px;
+}
+.product-edit-form .form-group:last-of-type {
+  margin-bottom: 32px;
+}
+
+/* Image control: url input + file picker read as one grouped block. */
+.product-edit-upload {
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.product-edit-hint {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+.product-edit-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}

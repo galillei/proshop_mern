@@ -8,6 +8,7 @@ import Loader from '../components/Loader'
 import FormContainer from '../components/FormContainer'
 import { listProductDetails, updateProduct } from '../actions/productActions'
 import { PRODUCT_UPDATE_RESET } from '../constants/productConstants'
+import './ProductEditScreen.css'
 
 const ProductEditScreen = ({ match, history }) => {
   const productId = match.params.id
@@ -97,7 +98,10 @@ const ProductEditScreen = ({ match, history }) => {
         Go Back
       </Link>
       <FormContainer>
-        <h1>Edit Product</h1>
+        <div className='product-edit-head'>
+          <h1>Edit Product</h1>
+          <span className='product-edit-key mono'>{productId}</span>
+        </div>
         {loadingUpdate && <Loader />}
         {errorUpdate && <Message variant='danger'>{errorUpdate}</Message>}
         {loading ? (
@@ -105,7 +109,7 @@ const ProductEditScreen = ({ match, history }) => {
         ) : error ? (
           <Message variant='danger'>{error}</Message>
         ) : (
-          <Form onSubmit={submitHandler}>
+          <Form onSubmit={submitHandler} className='product-edit-form'>
             <Form.Group controlId='name'>
               <Form.Label>Name</Form.Label>
               <Form.Control
@@ -134,13 +138,20 @@ const ProductEditScreen = ({ match, history }) => {
                 value={image}
                 onChange={(e) => setImage(e.target.value)}
               ></Form.Control>
-              <Form.File
-                id='image-file'
-                label='Choose File'
-                custom
-                onChange={uploadFileHandler}
-              ></Form.File>
-              {uploading && <Loader />}
+              {image && !uploading && (
+                <span className='product-edit-hint mono'>{image}</span>
+              )}
+              <div className='product-edit-upload'>
+                <Form.File
+                  id='image-file'
+                  label='Upload a new image'
+                  custom
+                  onChange={uploadFileHandler}
+                ></Form.File>
+                {uploading && (
+                  <span className='product-edit-status'>Uploading image…</span>
+                )}
+              </div>
             </Form.Group>
 
             <Form.Group controlId='brand'>
