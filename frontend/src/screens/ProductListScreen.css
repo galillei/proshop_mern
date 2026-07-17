@@ -1,0 +1,35 @@
+/* ProductListScreen.css — page-specific polish on the Feature Flags Console ink
+   system. Tokens only (var(--token)); global primitives live in theme.css. */
+
+/* Page header: title left, "Create Product" action right, on the 32px rhythm */
+.product-list__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-md);
+  margin-bottom: 32px;
+}
+.product-list__header h1 {
+  margin-bottom: 0;
+}
+
+/* Transient create/delete banners keep 16px clearance from the table below */
+.product-list__status .alert,
+.product-list__status .spinner-border {
+  margin-bottom: 16px;
+}
+
+/* Data cells: ID and price read as monospace values, tertiary-toned ID */
+.product-list__id {
+  color: var(--text-tertiary);
+}
+
+/* Row actions: tidy edit/delete pair, 8px gap, held on one line */
+.product-list__actions {
+  display: inline-flex;
+  gap: 8px;
+  white-space: nowrap;
+}
+.product-list__actions .btn {
+  margin: 0;
+}
