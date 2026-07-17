@@ -1,0 +1,35 @@
+/* CartScreen.css — page-specific polish for the shopping cart.
+   Tokens only (var(--token)); global primitives are themed in theme.css. */
+
+/* page title sits on the 24px rhythm above the item list */
+.cart-title { margin-bottom: 24px; }
+
+/* --- cart line item --- */
+.cart-item { padding: 16px 0; }
+.cart-item__name {
+  font-size: 14px; font-weight: 600; line-height: 1.4;
+}
+.cart-item__price { font-size: 14px; }
+.cart-item__stock { margin-top: 4px; }
+
+/* mono data reads a touch quieter than the ink name */
+.cart-item__price,
+.cart-summary__count,
+.cart-summary__total { color: var(--text-primary); }
+
+/* --- summary card --- */
+.cart-summary__head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; margin: 0;
+}
+.cart-summary__total {
+  font-size: 18px; font-weight: 600; letter-spacing: -0.2px;
+}
+.cart-summary__count { font-size: 14px; }
+
+/* --- empty state (DESIGN.md §7 — an invitation, never an apology) --- */
+.cart-empty { padding: 24px 0; }
+.cart-empty__hint {
+  color: var(--text-secondary);
+  margin: 0 0 24px;
+}
