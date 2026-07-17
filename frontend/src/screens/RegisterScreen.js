@@ -6,6 +6,7 @@ import Message from '../components/Message'
 import Loader from '../components/Loader'
 import FormContainer from '../components/FormContainer'
 import { register } from '../actions/userActions'
+import './RegisterScreen.css'
 
 const RegisterScreen = ({ location, history }) => {
   const [name, setName] = useState('')
@@ -30,7 +31,7 @@ const RegisterScreen = ({ location, history }) => {
   const submitHandler = (e) => {
     e.preventDefault()
     if (password !== confirmPassword) {
-      setMessage('Passwords do not match')
+      setMessage('Passwords must match — re-enter to continue.')
     } else {
       dispatch(register(name, email, password))
     }
@@ -38,11 +39,16 @@ const RegisterScreen = ({ location, history }) => {
 
   return (
     <FormContainer>
-      <h1>Sign Up</h1>
-      {message && <Message variant='danger'>{message}</Message>}
-      {error && <Message variant='danger'>{error}</Message>}
-      {loading && <Loader />}
-      <Form onSubmit={submitHandler}>
+      <div className='register-screen'>
+        <p className='register-screen__eyebrow'>Create account</p>
+        <h1>Sign Up</h1>
+        <p className='register-screen__lead'>
+          Set up your credentials to start shopping.
+        </p>
+        {message && <Message variant='danger'>{message}</Message>}
+        {error && <Message variant='danger'>{error}</Message>}
+        {loading && <Loader />}
+        <Form onSubmit={submitHandler}>
         <Form.Group controlId='name'>
           <Form.Label>Name</Form.Label>
           <Form.Control
@@ -96,6 +102,7 @@ const RegisterScreen = ({ location, history }) => {
           </Link>
         </Col>
       </Row>
+      </div>
     </FormContainer>
   )
 }
