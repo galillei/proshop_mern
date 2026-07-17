@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import FormContainer from '../components/FormContainer'
 import CheckoutSteps from '../components/CheckoutSteps'
 import { saveShippingAddress } from '../actions/cartActions'
+import './ShippingScreen.css'
 
 const ShippingScreen = ({ history }) => {
   const cart = useSelector((state) => state.cart)
@@ -25,8 +26,13 @@ const ShippingScreen = ({ history }) => {
   return (
     <FormContainer>
       <CheckoutSteps step1 step2 />
-      <h1>Shipping</h1>
-      <Form onSubmit={submitHandler}>
+      <div className='shipping-screen'>
+        <p className='shipping-screen__eyebrow'>Checkout · Step 2</p>
+        <h1 className='shipping-screen__title'>Shipping</h1>
+        <p className='shipping-screen__lead'>
+          Tell us where to send your order.
+        </p>
+        <Form onSubmit={submitHandler}>
         <Form.Group controlId='address'>
           <Form.Label>Address</Form.Label>
           <Form.Control
@@ -71,10 +77,11 @@ const ShippingScreen = ({ history }) => {
           ></Form.Control>
         </Form.Group>
 
-        <Button type='submit' variant='primary'>
+        <Button type='submit' variant='primary' className='shipping-screen__submit'>
           Continue
         </Button>
-      </Form>
+        </Form>
+      </div>
     </FormContainer>
   )
 }
