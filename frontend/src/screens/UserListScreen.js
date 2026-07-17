@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import { LinkContainer } from 'react-router-bootstrap'
-import { Table, Button } from 'react-bootstrap'
+import { Table, Button, Badge } from 'react-bootstrap'
 import { useDispatch, useSelector } from 'react-redux'
 import Message from '../components/Message'
 import Loader from '../components/Loader'
@@ -34,11 +34,15 @@ const UserListScreen = ({ history }) => {
 
   return (
     <>
-      <h1>Users</h1>
+      <h1 className='mb-4'>Users</h1>
       {loading ? (
         <Loader />
       ) : error ? (
         <Message variant='danger'>{error}</Message>
+      ) : users.length === 0 ? (
+        <Message variant='secondary'>
+          No users to show yet. Registered accounts will appear here.
+        </Message>
       ) : (
         <Table striped bordered hover responsive className='table-sm'>
           <thead>
@@ -53,21 +57,23 @@ const UserListScreen = ({ history }) => {
           <tbody>
             {users.map((user) => (
               <tr key={user._id}>
-                <td>{user._id}</td>
+                <td className='mono'>{user._id}</td>
                 <td>{user.name}</td>
                 <td>
-                  <a href={`mailto:${user.email}`}>{user.email}</a>
+                  <a className='mono' href={`mailto:${user.email}`}>
+                    {user.email}
+                  </a>
                 </td>
                 <td>
                   {user.isAdmin ? (
-                    <i className='fas fa-check' style={{ color: 'green' }}></i>
+                    <Badge variant='success'>Admin</Badge>
                   ) : (
-                    <i className='fas fa-times' style={{ color: 'red' }}></i>
+                    <Badge variant='secondary'>User</Badge>
                   )}
                 </td>
                 <td>
                   <LinkContainer to={`/admin/user/${user._id}/edit`}>
-                    <Button variant='light' className='btn-sm'>
+                    <Button variant='light' className='btn-sm mr-2'>
                       <i className='fas fa-edit'></i>
                     </Button>
                   </LinkContainer>
