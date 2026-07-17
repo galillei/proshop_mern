@@ -1,0 +1,62 @@
+/* UserEditScreen — page-specific rhythm on the 4/8/16/24/32 grid.
+   Global primitives (inputs, buttons, checkbox, alerts) are themed in theme.css.
+   Tokens come from theme.css :root; no raw colours here. */
+
+.user-edit-screen {
+  padding-block: 32px;
+}
+
+.user-edit-screen__eyebrow {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin: 0 0 8px;
+}
+
+.user-edit-screen h1 {
+  margin: 0 0 8px;
+}
+
+.user-edit-screen__lead {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  margin: 0 0 24px;
+}
+
+/* Even 16px rhythm between fields. */
+.user-edit-screen .form-group {
+  margin-bottom: 16px;
+}
+
+/* "Is Admin" reads as a deliberate control: an inset well seating the
+   inked checkbox and its label together, set off from the text fields. */
+.user-edit-screen__admin {
+  padding: 16px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.user-edit-screen__admin .form-check {
+  margin: 0;
+  padding-left: 24px;
+}
+
+/* 4px micro-gap between the inked box and its label. */
+.user-edit-screen__admin .form-check-input {
+  margin-left: -24px;
+}
+
+.user-edit-screen__admin .form-check-label {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Update reads as the screen's primary action, set off from the last control. */
+.user-edit-screen__submit {
+  margin-top: 8px;
+}
